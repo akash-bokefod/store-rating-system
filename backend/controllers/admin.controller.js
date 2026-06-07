@@ -165,25 +165,25 @@ export const getAllStores = async (req, res) => {
 
     const values = [];
 
-    // 🔍 FILTER: NAME
+    // FILTER  NAME
     if (name) {
       query += " AND s.name LIKE ?";
       values.push(`%${name}%`);
     }
 
-    // 🔍 FILTER: EMAIL
+    // FILTER EMAIL
     if (email) {
       query += " AND s.email LIKE ?";
       values.push(`%${email}%`);
     }
 
-    // 🔍 FILTER: ADDRESS
+    // FILTER  ADDRESS
     if (address) {
       query += " AND s.address LIKE ?";
       values.push(`%${address}%`);
     }
 
-    // GROUP BY (IMPORTANT for AVG rating)
+    
     query += `
       GROUP BY 
         s.id,
@@ -216,7 +216,7 @@ export const getStoreById = async (req, res) => {
   try {
     const { id } = req.params;
 
-    // 1. STORE INFO
+    // 1 STORE INFO
     const [storeRows] = await db.query(
       `
       SELECT
@@ -241,7 +241,7 @@ export const getStoreById = async (req, res) => {
 
     const store = storeRows[0];
 
-    // 2. RATINGS LIST (IMPORTANT PART)
+    //RATINGS LIST 
     const [ratings] = await db.query(
       `
       SELECT
