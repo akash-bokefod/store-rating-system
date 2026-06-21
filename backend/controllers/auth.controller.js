@@ -30,57 +30,6 @@ export const signupUser = async (req, res) => {
       console.log(error);
       sendResponceError(res,500,"DB error");
     }
-    // db.query(
-    //   "SELECT * FROM users WHERE email = ?",
-    //   [email],
-    //   async (err, result) => {
-    //     if (err) {
-    //       return sendResponceError(res, 500, "DB Error");
-    //     }
-
-    //     if (result.length > 0) {
-    //       return sendResponceError(res, 409, "Email already exists");
-    //     }
-
-    //     // hash password
-    //     const hashPass = await bcrypt.hash(password, 10);
-
-    //     // insert user (default role = user)
-    //     db.query(
-    //       "INSERT INTO users (name, email, password, address, role) VALUES (?, ?, ?, ?, ?)",
-    //       [name, email, hashPass, address, "user"],
-    //       (err, result) => {
-    //         if (err) {
-    //           return sendResponceError(res, 500, "Insert Error");
-    //         }
-
-    //         const userId = result.insertId;
-
-    //         // token
-    //         const token = jwt.sign(
-    //           { id: userId, role: "user" },
-    //           process.env.JWT_SECRET,
-    //           { expiresIn: "7d" }
-    //         );
-
-    //         // cookie
-    //         res.cookie("token", token, {
-    //           httpOnly: true,
-    //           secure: false,
-    //           sameSite: "lax",
-    //           maxAge: 7 * 24 * 60 * 60 * 1000,
-    //         });
-
-    //         return sendResponceSuccess(res, 201, "Signup successful", {
-    //           id: userId,
-    //           name,
-    //           email,
-    //           role: "user",
-    //         });
-    //       }
-    //     );
-    //   }
-    // );
   } catch (error) {
     console.log(error);
     return sendResponceError(res, 500, "Internal Server Error");
